@@ -1,7 +1,8 @@
-sequenceDiagram
+sequenceDiagram 0.4
 participant browser
 participant server
 
+```mermaid
     browser->>server: POST  https://studies.cs.helsinki.fi/exampleapp/new_note
     activate server
     Note right of browser: sends body -> req.body.note
@@ -35,3 +36,4 @@ participant server
     deactivate server
 
     Note right of browser: The browser executes the callback function that renders the notes (with new note)
+```
