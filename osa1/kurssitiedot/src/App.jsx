@@ -15,8 +15,18 @@ const App = () => {
   /* Huolehtii Content osista ja niiden tehtävämääristä */
   const Content = (props) => {
     return (
+      <div>
+        <Part partname={props.contnames[0]} excer_num={props.excer_nums[0]} />
+        <Part partname={props.contnames[1]} excer_num={props.excer_nums[1]} />
+        <Part partname={props.contnames[2]} excer_num={props.excer_nums[2]} />
+      </div>
+    );
+  };
+
+  const Part = (props) => {
+    return (
       <p>
-        {props.contname} {props.excer_num}
+        {props.partname} {props.excer_num}
       </p>
     );
   };
@@ -28,10 +38,10 @@ const App = () => {
   return (
     <div>
       <Header cousername={course} />
-      <Content contname={part1} excer_num={exercises1} />
-      <Content contname={part2} excer_num={exercises2} />
-      <Content contname={part3} excer_num={exercises3} />
-      {/* i was thin like this: <Content contname_1={part1} excer_num_1={exercises1} /> etc.. but exercise instruction show only one  content  */}
+      <Content
+        contnames={[part1, part2, part3]}
+        excer_nums={[exercises1, exercises2, exercises3]}
+      />
       <Total total_count={exercises1 + exercises2 + exercises3} />
     </div>
   );
