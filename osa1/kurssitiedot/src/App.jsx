@@ -1,11 +1,17 @@
 const App = () => {
   const course = "Half Stack application development";
-  const part1 = "Fundamentals of React";
-  const exercises1 = 10;
-  const part2 = "Using props to pass data";
-  const exercises2 = 7;
-  const part3 = "State of a component";
-  const exercises3 = 14;
+  const part1 = {
+    name: "Fundamentals of React",
+    exercises: 10,
+  };
+  const part2 = {
+    name: "Using props to pass data",
+    exercises: 7,
+  };
+  const part3 = {
+    name: "State of a component",
+    exercises: 14,
+  };
 
   /* huolehtii kurssin nimen renderöimisestä */
   const Header = (props) => {
@@ -16,9 +22,18 @@ const App = () => {
   const Content = (props) => {
     return (
       <div>
-        <Part partname={props.contnames[0]} excer_num={props.excer_nums[0]} />
-        <Part partname={props.contnames[1]} excer_num={props.excer_nums[1]} />
-        <Part partname={props.contnames[2]} excer_num={props.excer_nums[2]} />
+        <Part
+          partname={props.content[0].name}
+          excer_num={props.content[0].exercises}
+        />
+        <Part
+          partname={props.content[1].name}
+          excer_num={props.content[1].exercises}
+        />
+        <Part
+          partname={props.content[2].name}
+          excer_num={props.content[2].exercises}
+        />
       </div>
     );
   };
@@ -38,11 +53,10 @@ const App = () => {
   return (
     <div>
       <Header cousername={course} />
-      <Content
-        contnames={[part1, part2, part3]}
-        excer_nums={[exercises1, exercises2, exercises3]}
+      <Content content={[part1, part2, part3]} />
+      <Total
+        total_count={part1.exercises + part2.exercises + part3.exercises}
       />
-      <Total total_count={exercises1 + exercises2 + exercises3} />
     </div>
   );
 };
