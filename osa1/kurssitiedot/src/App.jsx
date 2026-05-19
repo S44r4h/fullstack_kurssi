@@ -1,19 +1,21 @@
 const App = () => {
-  const course = "Half Stack application development";
-  const parts = [
-    {
-      name: "Fundamentals of React",
-      exercises: 10,
-    },
-    {
-      name: "Using props to pass data",
-      exercises: 7,
-    },
-    {
-      name: "State of a component",
-      exercises: 14,
-    },
-  ];
+  const course = {
+    name: "Half Stack application development",
+    parts: [
+      {
+        name: "Fundamentals of React",
+        exercises: 10,
+      },
+      {
+        name: "Using props to pass data",
+        exercises: 7,
+      },
+      {
+        name: "State of a component",
+        exercises: 14,
+      },
+    ],
+  };
 
   /* huolehtii kurssin nimen renderöimisestä */
   const Header = (props) => {
@@ -61,9 +63,9 @@ const App = () => {
 
   return (
     <div>
-      <Header cousername={course} />
-      <Content content={parts} />
-      <Total total_count={parts} />
+      <Header cousername={course.name} />
+      <Content content={course.parts} />
+      <Total total_count={course.parts} />
     </div>
   );
 };
