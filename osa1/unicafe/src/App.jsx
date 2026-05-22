@@ -5,6 +5,9 @@ const Button = ({ onClick, text }) => {
 };
 
 const Statistics = ({ good, neutral, bad, all_ratings, avarge, positive }) => {
+  if (all_ratings === 0) {
+    return <div>No feedback given</div>;
+  }
   return (
     <>
       <div>
@@ -34,7 +37,7 @@ const App = () => {
       <Button onClick={() => setGood(good + 1)} text="good" />
       <Button onClick={() => setNeutral(neutral + 1)} text="neutral" />
       <Button onClick={() => setBad(bad + 1)} text="bad" />
-
+      <h1>Statistics</h1>
       <Statistics
         good={good}
         neutral={neutral}
