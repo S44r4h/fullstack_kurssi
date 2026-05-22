@@ -4,12 +4,17 @@ const Button = ({ onClick, text }) => {
   return <button onClick={onClick}>{text}</button>;
 };
 
-const Statistics = ({ text, value }) => {
+const Statistics = ({ good, neutral, bad, all_ratings, avarge, positive }) => {
   return (
     <>
-      <p>
-        {text} {value}
-      </p>
+      <div>
+        <p>good {good}</p>
+        <p>neutral {neutral}</p>
+        <p>bad {bad}</p>
+        <p>all {all_ratings}</p>
+        <p>avarge {avarge}</p>
+        <p>positives {positive} %</p>
+      </div>
     </>
   );
 };
@@ -30,12 +35,14 @@ const App = () => {
       <Button onClick={() => setNeutral(neutral + 1)} text="neutral" />
       <Button onClick={() => setBad(bad + 1)} text="bad" />
 
-      <p>good {good}</p>
-      <p>neutral {neutral}</p>
-      <p>bad {bad}</p>
-      <p>all {all_ratings}</p>
-      <p>avarge {avarge}</p>
-      <p>positives {positive} %</p>
+      <Statistics
+        good={good}
+        neutral={neutral}
+        bad={bad}
+        all_ratings={all_ratings}
+        avarge={avarge}
+        positive={positive}
+      />
     </div>
   );
 };
