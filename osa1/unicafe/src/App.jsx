@@ -11,14 +11,30 @@ const Statistics = ({ good, neutral, bad, all_ratings, avarge, positive }) => {
   return (
     <>
       <div>
-        <p>good {good}</p>
-        <p>neutral {neutral}</p>
-        <p>bad {bad}</p>
-        <p>all {all_ratings}</p>
-        <p>avarge {avarge}</p>
-        <p>positives {positive} %</p>
+        <StatisticLine text="good" value={good} />
+        <StatisticLine text="neutral" value={neutral} />
+        <StatisticLine text="bad" value={bad} />
+        <StatisticLine text="all" value={all_ratings} />
+        <StatisticLine text="avarge" value={avarge} />
+        <StatisticLine text="positive" value={positive} />
       </div>
     </>
+  );
+};
+
+const StatisticLine = ({ text, value }) => {
+  if (text === "positive") {
+    /* percentage sign  */
+    return (
+      <p>
+        {text} {value} %
+      </p>
+    );
+  }
+  return (
+    <p>
+      {text} {value}
+    </p>
   );
 };
 
