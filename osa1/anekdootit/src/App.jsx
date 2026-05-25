@@ -13,16 +13,26 @@ const App = () => {
   ];
 
   const [selected, setSelected] = useState(0);
+  const arr = new Uint8Array(anecdotes.length); /* stackoverflow tip */
+  const [votes, setVotes] = useState(arr);
 
   const randomizeAnecdote = () => {
     let randomNum = Math.floor(Math.random() * anecdotes.length);
     setSelected(randomNum);
   };
 
+  const voteIncrease = () => {
+    const copy = [...votes];
+    copy[selected] += 1;
+    setVotes(copy);
+  };
+
   return (
     <>
       <div>{anecdotes[selected]}</div>
       <button onClick={randomizeAnecdote}>next anecdote</button>
+      <button onClick={voteIncrease}>vote</button>
+      <p>{votes}</p>
     </>
   );
 };
