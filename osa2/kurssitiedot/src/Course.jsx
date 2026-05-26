@@ -26,15 +26,11 @@ const Part = ({ partname, excer_num }) => {
   );
 };
 /* Tässä vaiheessa siis tehtävien yhteenlaskettua lukumäärää ei vielä tarvita. */
-const Total = (props) => {
-  return (
-    <p>
-      Number of exercises{" "}
-      {props.total_count[0].exercises +
-        props.total_count[1].exercises +
-        props.total_count[2].exercises}
-    </p>
-  );
+const Total = ({ parts }) => {
+  console.log(parts);
+  const allNumbers = parts.map((part) => part.exercises);
+  const sum = allNumbers.reduce((a, b) => a + b);
+  return <p>Total of {sum} excercises</p>;
 };
 
 const Course = ({ course }) => {
@@ -42,7 +38,7 @@ const Course = ({ course }) => {
     <>
       <Header name={course.name} />
       <Content parts={course.parts} />
-      <h1>Jihaa kurssi tiedot</h1>
+      <Total parts={course.parts} />
     </>
   );
 };
