@@ -5,9 +5,6 @@ const Header = ({ name }) => {
 
 /* Huolehtii Content osista ja niiden tehtävämääristä */
 
-/* Sovelluksen täytyy nyt toimia riippumatta kurssissa olevien osien määrästä. Eli varmista, että sovellus toimii jos lisäät tai poistat kurssin osia. */
-
-/* ->> tee mapil tää */
 const Content = ({ parts }) => {
   return (
     <div>
