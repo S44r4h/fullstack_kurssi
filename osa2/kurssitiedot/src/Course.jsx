@@ -12,7 +12,7 @@ const Content = ({ parts }) => {
   return (
     <div>
       {parts.map((part) => (
-        <Part partname={part.name} excer_num={part.exercises} />
+        <Part key={part.name} partname={part.name} excer_num={part.exercises} />
       ))}
     </div>
   );
