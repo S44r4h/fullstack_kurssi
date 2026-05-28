@@ -10,6 +10,7 @@ const App = () => {
 
   const [newName, setNewName] = useState("");
   const [newNumber, setNewNumber] = useState("");
+  const [newFilter, setFilter] = useState("");
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -32,9 +33,19 @@ const App = () => {
     setNewNumber(event.target.value);
   };
 
+  const handleFilterChange = (event) => {
+    setFilter(event.target.value);
+  };
+
   return (
     <div>
       <h2>Phonebook</h2>
+      <div>
+        filter shown with{" "}
+        <input value={newFilter} onChange={handleFilterChange} />
+        <p>{newFilter}</p>
+      </div>
+      <h2>Add a new</h2>
       <form onSubmit={handleSubmit}>
         <div>
           name: <input value={newName} onChange={handleNameChange} />
@@ -48,11 +59,16 @@ const App = () => {
       </form>
       <div>debug: {newName}</div>
       <h2>Numbers</h2>
-      {persons.map((person) => (
-        <p key={person.name}>
-          {person.name} {person.number}{" "}
-        </p>
-      ))}
+
+      {persons.map((person) => {
+        if (person.name.toLowerCase().includes(newFilter.toLowerCase())) {
+          return (
+            <p key={person.name}>
+              {person.name} {person.number}
+            </p>
+          );
+        }
+      })}
     </div>
   );
 };
