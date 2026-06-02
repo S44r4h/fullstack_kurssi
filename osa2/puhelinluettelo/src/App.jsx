@@ -6,7 +6,7 @@ import PersonForm from "./PersonForm";
 
 import Filter from "./Filter";
 
-import axios from "axios";
+import personService from "./services/persons";
 
 const App = () => {
   const [persons, setPersons] = useState([]);
@@ -15,11 +15,9 @@ const App = () => {
   const [newNumber, setNewNumber] = useState("");
   const [newFilter, setFilter] = useState("");
 
-  /* Tällä hetkellä luetteloon lisättäviä uusia numeroita ei synkronoida palvelimelle. Korjaa tilanne. */
-
   useEffect(() => {
-    axios.get("http://localhost:3001/persons").then((response) => {
-      setPersons(response.data);
+    personService.getAll().then((initialNotes) => {
+      setPersons(initialNotes);
     });
   }, []);
 
@@ -30,11 +28,9 @@ const App = () => {
       alert(`${newName} is already added to phonebook`);
     } else {
       const newPerson = { name: newName, number: newNumber };
-      axios
-        .post("http://localhost:3001/persons", newPerson)
-        .then((response) => {
-          setPersons(persons.concat(response.data));
-        });
+      personService.create(newPerson).then((returnedNote) => {
+        setPersons(persons.concat(returnedNote));
+      });
     }
     setNewName("");
     setNewNumber("");
