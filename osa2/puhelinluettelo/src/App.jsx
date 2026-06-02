@@ -7,6 +7,7 @@ import PersonForm from "./PersonForm";
 import Filter from "./Filter";
 
 import personService from "./services/persons";
+import axios from "axios";
 
 const App = () => {
   const [persons, setPersons] = useState([]);
@@ -48,6 +49,17 @@ const App = () => {
     setFilter(event.target.value);
   };
 
+  const handleDelete = ({ id, name }) => {
+    if (window.confirm(`delete ${name}?`)) {
+      axios.delete(`http://localhost:3001/persons/${id}`).then((response) => {
+        setPersons(persons.filter((n) => n.id !== id));
+      });
+      console.log(id, "poistettu");
+    } else {
+      console.log("ei poistettu mitään");
+    }
+  };
+
   return (
     <div>
       <h2>Phonebook</h2>
@@ -61,7 +73,11 @@ const App = () => {
         handleNumberChange={handleNumberChange}
       />
       <h3>Numbers</h3>
-      <Persons persons={persons} newFilter={newFilter} />
+      <Persons
+        persons={persons}
+        newFilter={newFilter}
+        handleDelete={handleDelete}
+      />
     </div>
   );
 };
