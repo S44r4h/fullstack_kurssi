@@ -16,8 +16,14 @@ const delete_item = (id) => {
   return request.then((response) => response.data);
 };
 
+const change_item = (id, changeNumber) => {
+  const request = axios.put(`${baseUrl}/${id}`, changeNumber);
+  return request.then((response) => response.data);
+};
+
 export default {
   getAll,
   create,
   delete_item,
+  change_item,
 };

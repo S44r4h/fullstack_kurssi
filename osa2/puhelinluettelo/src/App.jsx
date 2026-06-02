@@ -33,15 +33,12 @@ const App = () => {
         )
       ) {
         const changeNumber = { ...person_existing, number: newNumber };
-        axios
-          .put(
-            `http://localhost:3001/persons/${person_existing.id}`,
-            changeNumber,
-          )
-          .then((response) => {
+        personService
+          .change_item(person_existing.id, changeNumber)
+          .then((returnedNote) => {
             setPersons(
               persons.map((person) =>
-                person.id !== person_existing.id ? person : response.data,
+                person.id !== person_existing.id ? person : returnedNote,
               ),
             );
           });
