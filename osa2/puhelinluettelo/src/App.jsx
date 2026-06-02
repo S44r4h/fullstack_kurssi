@@ -24,9 +24,28 @@ const App = () => {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-
-    if (persons.find((person) => person.name === newName)) {
-      alert(`${newName} is already added to phonebook`);
+    let person_existing = persons.find((person) => person.name === newName);
+    /* checks if check_same_name obj(truthy) or undefined  */
+    if (person_existing) {
+      if (
+        window.confirm(
+          `${newName} is already added to phonebook, replace the old number with a new one?`,
+        )
+      ) {
+        const changeNumber = { ...person_existing, number: newNumber };
+        axios
+          .put(
+            `http://localhost:3001/persons/${person_existing.id}`,
+            changeNumber,
+          )
+          .then((response) => {
+            setPersons(
+              persons.map((person) =>
+                person.id !== person_existing.id ? person : response.data,
+              ),
+            );
+          });
+      }
     } else {
       const newPerson = { name: newName, number: newNumber };
       personService.create(newPerson).then((returnedNote) => {
@@ -51,7 +70,7 @@ const App = () => {
 
   const handleDelete = ({ id, name }) => {
     if (window.confirm(`delete ${name}?`)) {
-      axios.delete(`http://localhost:3001/persons/${id}`).then((response) => {
+      personService.delete_item(id).then((response) => {
         setPersons(persons.filter((n) => n.id !== id));
       });
       console.log(id, "poistettu");
