@@ -17,6 +17,7 @@ const App = () => {
   const [newNumber, setNewNumber] = useState("");
   const [newFilter, setFilter] = useState("");
   const [notificationMessage, setNotificationMessage] = useState(null);
+  const [style, setStyle] = useState({ color: "" });
 
   useEffect(() => {
     personService.getAll().then((initialNotes) => {
@@ -79,20 +80,32 @@ const App = () => {
 
   const handleDelete = ({ id, name }) => {
     if (window.confirm(`delete ${name}?`)) {
-      personService.delete_item(id).then((response) => {
-        setPersons(persons.filter((n) => n.id !== id));
-        setNotificationMessage(`deleted ${response.name}`);
-        setTimeout(() => {
-          setNotificationMessage(null);
-        }, 2000);
-      });
+      personService
+        .delete_item(id)
+        .then((response) => {
+          setPersons(persons.filter((n) => n.id !== id));
+          setNotificationMessage(`deleted ${response.name}`);
+          setTimeout(() => {
+            setNotificationMessage(null);
+          }, 2000);
+        })
+        .catch((error) => {
+          setStyle({ color: "red" });
+          setNotificationMessage(
+            `information of ${name} has already been removed from server`,
+          );
+          setTimeout(() => {
+            setNotificationMessage(null);
+            setStyle({ color: "" });
+          }, 2000);
+        });
     }
   };
 
   return (
     <div>
       <h2>Phonebook</h2>
-      <Notification message={notificationMessage} />
+      <Notification style={style} message={notificationMessage} />
       <Filter newFilter={newFilter} handleFilterChange={handleFilterChange} />
       <h3>Add a new</h3>
       <PersonForm
