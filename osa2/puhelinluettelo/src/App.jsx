@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 
-import Persons from "./Persons";
+import Persons from "./components/Persons";
 
-import PersonForm from "./PersonForm";
+import PersonForm from "./components/PersonForm";
 
-import Filter from "./Filter";
+import Filter from "./components/Filter";
 
-import personService from "./services/persons";
-import axios from "axios";
+import personService from "./services/persons_service";
+
+import Notification from "./components/Notification";
 
 const App = () => {
   const [persons, setPersons] = useState([]);
@@ -15,6 +16,7 @@ const App = () => {
   const [newName, setNewName] = useState("");
   const [newNumber, setNewNumber] = useState("");
   const [newFilter, setFilter] = useState("");
+  const [notificationMessage, setNotificationMessage] = useState(null);
 
   useEffect(() => {
     personService.getAll().then((initialNotes) => {
@@ -41,12 +43,22 @@ const App = () => {
                 person.id !== person_existing.id ? person : returnedNote,
               ),
             );
+            setNotificationMessage(
+              `changed ${returnedNote.name} number to ${returnedNote.number}`,
+            );
+            setTimeout(() => {
+              setNotificationMessage(null);
+            }, 2000);
           });
       }
     } else {
       const newPerson = { name: newName, number: newNumber };
       personService.create(newPerson).then((returnedNote) => {
         setPersons(persons.concat(returnedNote));
+        setNotificationMessage(`Added ${returnedNote.name}`);
+        setTimeout(() => {
+          setNotificationMessage(null);
+        }, 2000);
       });
     }
     setNewName("");
@@ -69,16 +81,18 @@ const App = () => {
     if (window.confirm(`delete ${name}?`)) {
       personService.delete_item(id).then((response) => {
         setPersons(persons.filter((n) => n.id !== id));
+        setNotificationMessage(`deleted ${response.name}`);
+        setTimeout(() => {
+          setNotificationMessage(null);
+        }, 2000);
       });
-      console.log(id, "poistettu");
-    } else {
-      console.log("ei poistettu mitään");
     }
   };
 
   return (
     <div>
       <h2>Phonebook</h2>
+      <Notification message={notificationMessage} />
       <Filter newFilter={newFilter} handleFilterChange={handleFilterChange} />
       <h3>Add a new</h3>
       <PersonForm
