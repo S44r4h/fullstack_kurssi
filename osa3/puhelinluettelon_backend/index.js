@@ -28,6 +28,16 @@ app.get("/api/persons", (request, response) => {
   response.json(phoneNumbers);
 });
 
+/* Sivun tulee siis kertoa pyynnön tekohetki sekä se, kuinka monta puhelinluettelotietoa sovelluksen muistissa olevassa taulukossa on. */
+/* otta tiedot json tietoina? */
+app.get("/info", (request, response) => {
+  const date = new Date();
+
+  response.send(
+    `<p>Phonebook has info for ${phoneNumbers.length} people</p> <p>${date}</p>`,
+  );
+});
+
 const PORT = 3001;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
