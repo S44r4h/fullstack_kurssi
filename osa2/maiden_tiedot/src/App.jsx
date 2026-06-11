@@ -2,12 +2,6 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 const CountryList = ({ filtered_list }) => {
-  console.log(filtered_list);
-
-  /* if (countries.length > 10) {
-    return null;
-  } */
-
   if (filtered_list.length > 10) {
     return <p>Too many matches, specify another filter</p>;
   }
@@ -22,8 +16,6 @@ const CountryList = ({ filtered_list }) => {
     </>
   );
 };
-
-/* vois tehdä niin et countries on vaa lista ja jos on vaa yksi nii tekee uuden kutsun sillä maalla */
 
 const App = () => {
   const [countryFilter, setCountryFilter] = useState("");
@@ -45,18 +37,22 @@ const App = () => {
 
     setCountries_Filtered(
       countries.filter((u) =>
-        u.toLowerCase().includes(event.target.value.toLocaleLowerCase()),
+        u.toLowerCase().includes(event.target.value.toLowerCase()),
       ),
     );
   };
+
+  /* JÄIN tähän näytetään maan perustiedot, lippu sekä maassa puhutut kielet:
+  ongelma_  et missä vaiheessa on sen yhden maan get pyynnön? tässä app sisällä? -> ongelma on et kun se listan length tulee viiveellä vai tossa countrylist komponentissa?  */
+
+  /* IDEA: pitäskö se yksittäinen maa tehdä oma funktio getCountry App ja kutsua sitä CountrylList komponentissa :) */
 
   return (
     <>
       <div>
         find countries{" "}
         <input value={countryFilter} onChange={handleCountryChange} />
-        {/* */}
-        <CountryList countries={countries} filtered_list={countries_filtered} />
+        <CountryList filtered_list={countries_filtered} />
       </div>
     </>
   );
