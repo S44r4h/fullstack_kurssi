@@ -1,6 +1,8 @@
 const express = require("express");
 const app = express();
 
+app.use(express.json());
+
 let phoneNumbers = [
   {
     id: "1",
@@ -42,6 +44,14 @@ app.delete("/api/persons/:id", (request, response) => {
   const id = request.params.id;
   phoneNumbers = phoneNumbers.filter((person) => person.id !== id);
   response.status(204).end();
+});
+
+app.post("/api/persons", (request, response) => {
+  const number = request.body;
+  number.id = String(Math.floor(Math.random() * 100));
+  phoneNumbers = phoneNumbers.concat(number);
+  console.log(number);
+  response.json(number);
 });
 
 app.get("/info", (request, response) => {
