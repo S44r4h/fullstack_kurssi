@@ -47,11 +47,25 @@ app.delete("/api/persons/:id", (request, response) => {
 });
 
 app.post("/api/persons", (request, response) => {
-  const number = request.body;
-  number.id = String(Math.floor(Math.random() * 100));
-  phoneNumbers = phoneNumbers.concat(number);
-  console.log(number);
-  response.json(number);
+  const person = request.body;
+
+  if (!person.name) {
+    return response.status(400).json({
+      error: "name is missing",
+    });
+  } else if (!person.number) {
+    return response.status(400).json({
+      error: "number  is missing",
+    });
+  } else if (phoneNumbers.find((e) => e.name === person.name)) {
+    return response.status(400).json({
+      error: "name must be unique",
+    });
+  } else {
+    person.id = String(Math.floor(Math.random() * 100));
+    phoneNumbers = phoneNumbers.concat(person);
+    response.json(person);
+  }
 });
 
 app.get("/info", (request, response) => {
