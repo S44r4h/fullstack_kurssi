@@ -1,5 +1,16 @@
 const express = require("express");
+const morgan = require("morgan");
 const app = express();
+
+morgan.token("body", (request) => {
+  return JSON.stringify(request.body);
+});
+
+app.use(
+  morgan(
+    ":method :url :status :res[content-length] - :response-time ms  :body",
+  ),
+);
 
 app.use(express.json());
 
@@ -47,24 +58,29 @@ app.delete("/api/persons/:id", (request, response) => {
 });
 
 app.post("/api/persons", (request, response) => {
-  const person = request.body;
+  const body = request.body;
 
-  if (!person.name) {
+  if (!body.name) {
     return response.status(400).json({
       error: "name is missing",
     });
-  } else if (!person.number) {
+  } else if (!body.number) {
     return response.status(400).json({
       error: "number  is missing",
     });
-  } else if (phoneNumbers.find((e) => e.name === person.name)) {
+  } else if (phoneNumbers.find((e) => e.name === body.name)) {
     return response.status(400).json({
       error: "name must be unique",
     });
   } else {
+    console.log(request.body);
+    const person = {
+      name: body.name,
+      number: body.number,
+    };
     person.id = String(Math.floor(Math.random() * 100));
     phoneNumbers = phoneNumbers.concat(person);
-    response.json(person);
+    return response.json(person);
   }
 });
 
