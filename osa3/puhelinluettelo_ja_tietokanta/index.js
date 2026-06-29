@@ -77,19 +77,22 @@ app.post("/api/persons", (request, response) => {
     return response.status(400).json({
       error: "number  is missing",
     });
-  } else if (phoneNumbers.find((e) => e.name === body.name)) {
-    return response.status(400).json({
-      error: "name must be unique",
-    });
+    //} else if (phoneNumbers.find((e) => e.name === body.name)) {
+    //  return response.status(400).json({
+    //    error: "name must be unique",
+    //  });
   } else {
     console.log(request.body);
-    const person = {
+
+    const person = new Person({
       name: body.name,
       number: body.number,
-    };
-    person.id = String(Math.floor(Math.random() * 100));
-    phoneNumbers = phoneNumbers.concat(person);
-    return response.json(person);
+    });
+    //person.id = String(Math.floor(Math.random() * 100));
+    person.save().then((result) => {
+      console.log(`added ${result.name} number ${result.number} to phonebook`);
+      return response.json(person);
+    });
   }
 });
 
