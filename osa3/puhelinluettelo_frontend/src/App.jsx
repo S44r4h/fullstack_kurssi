@@ -84,7 +84,7 @@ const App = () => {
         .delete_item(id)
         .then((response) => {
           setPersons(persons.filter((n) => n.id !== id));
-          setNotificationMessage(`deleted ${response.name}`);
+          setNotificationMessage(`deleted ${name}`);
           setTimeout(() => {
             setNotificationMessage(null);
           }, 2000);
