@@ -90,23 +90,27 @@ app.post("/api/persons", (request, response, next) => {
   }
 });
 
-app.put("/api/persons/:id", (request, response) => {
+app.put("/api/persons/:id", (request, response, next) => {
   const id = request.params.id;
   const body = request.body;
-  Person.findByIdAndUpdate(id, { number: body.number }, { new: true }).then(
-    (result) => {
+  Person.findByIdAndUpdate(id, { number: body.number }, { new: true })
+    .then((result) => {
       console.log(`updated number`);
       return response.json(result);
-    },
-  );
+    })
+    .catch((error) => next(error));
 });
 
-app.get("/info", (request, response) => {
+app.get("/info", (request, response, next) => {
   const date = new Date();
 
-  response.send(
-    `<p>Phonebook has info for ${phoneNumbers.length} people</p> <p>${date}</p>`,
-  );
+  Person.find({})
+    .then((person) => {
+      response.send(
+        `<p>Phonebook has info for ${person.length} people</p> <p>${date}</p>`,
+      );
+    })
+    .catch((error) => next(error));
 });
 
 // olemattomien osoitteiden käsittely
