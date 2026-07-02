@@ -28,7 +28,7 @@ const errorHandler = (error, request, response, next) => {
   next(error);
 };
 
-app.get("/api/persons", (request, response) => {
+app.get("/api/persons", (request, response, next) => {
   console.log(Person);
   Person.find({})
     .then((person) => {
@@ -60,7 +60,10 @@ app.delete("/api/persons/:id", (request, response, next) => {
 
 app.post("/api/persons", (request, response, next) => {
   const body = request.body;
-
+  console.log(typeof body.name);
+  console.log(body.name);
+  console.log(body.number);
+  console.log("testiiii");
   if (!body.name) {
     return response.status(400).json({
       error: "name is missing",
@@ -70,8 +73,6 @@ app.post("/api/persons", (request, response, next) => {
       error: "number  is missing",
     });
   } else {
-    console.log(request.body);
-
     const person = new Person({
       name: body.name,
       number: body.number,
@@ -87,6 +88,17 @@ app.post("/api/persons", (request, response, next) => {
       })
       .catch((error) => next(error));
   }
+});
+
+app.put("/api/persons/:id", (request, response) => {
+  const id = request.params.id;
+  const body = request.body;
+  Person.findByIdAndUpdate(id, { number: body.number }, { new: true }).then(
+    (result) => {
+      console.log(`updated number`);
+      return response.json(result);
+    },
+  );
 });
 
 app.get("/info", (request, response) => {
