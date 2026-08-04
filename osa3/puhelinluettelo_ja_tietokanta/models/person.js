@@ -13,12 +13,22 @@ mongoose
     console.log("error connecting to MongoDB:", error.message);
   });
 
+// number koostua kahdesta väliviivalla erotetusta osasta joissa ensimmäisessä osassa on 2 tai 3 numeroa ja toisessa osassa riittävä määrä numeroita
 const personSchema = new mongoose.Schema({
   name: {
     type: String,
     minLength: 3,
   },
-  number: String,
+  number: {
+    type: String,
+    minLength: 8,
+    validate: {
+      validator: function (value) {
+        return /^\d{2,3}-\d/.test(value);
+      },
+      message: "number needs to start xx- or xxx- format",
+    },
+  },
 });
 
 personSchema.set("toJSON", {
