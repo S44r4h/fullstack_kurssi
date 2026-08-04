@@ -54,13 +54,24 @@ const App = () => {
       }
     } else {
       const newPerson = { name: newName, number: newNumber };
-      personService.create(newPerson).then((returnedNote) => {
-        setPersons(persons.concat(returnedNote));
-        setNotificationMessage(`Added ${returnedNote.name}`);
-        setTimeout(() => {
-          setNotificationMessage(null);
-        }, 2000);
-      });
+      personService
+        .create(newPerson)
+        .then((returnedNote) => {
+          setPersons(persons.concat(returnedNote));
+          setNotificationMessage(`Added ${returnedNote.name}`);
+          setTimeout(() => {
+            setNotificationMessage(null);
+          }, 2000);
+        })
+        .catch((error) => {
+          setStyle({ color: "red" });
+          setNotificationMessage(`${error.response.data.error}`);
+          setTimeout(() => {
+            setNotificationMessage(null);
+            setStyle({ color: "" });
+          }, 2000);
+          console.log(error.response.data);
+        });
     }
     setNewName("");
     setNewNumber("");
