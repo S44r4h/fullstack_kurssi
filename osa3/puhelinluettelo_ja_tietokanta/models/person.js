@@ -1,9 +1,9 @@
 const mongoose = require("mongoose");
 mongoose.set("strictQuery", false);
 
-const password = process.argv[2];
-const url = `mongodb://saaravillman95_db_user:${password}@ac-v2p6q1v-shard-00-00.slnenwf.mongodb.net:27017,ac-v2p6q1v-shard-00-01.slnenwf.mongodb.net:27017,ac-v2p6q1v-shard-00-02.slnenwf.mongodb.net:27017/puhelinluettelo?ssl=true&replicaSet=atlas-zsjm1e-shard-0&authSource=admin&appName=Cluster0`;
-
+//const password = process.saaravillman95_db_userargv[2];
+//const url = `mongodb://:kikka12@ac-v2p6q1v-shard-00-00.slnenwf.mongodb.net:27017,ac-v2p6q1v-shard-00-01.slnenwf.mongodb.net:27017,ac-v2p6q1v-shard-00-02.slnenwf.mongodb.net:27017/puhelinluettelo?ssl=true&replicaSet=atlas-zsjm1e-shard-0&authSource=admin&appName=Cluster0`;
+const url = process.env.MONGODB_URI;
 mongoose
   .connect(url, { family: 4 })
   .then((result) => {
