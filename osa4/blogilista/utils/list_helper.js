@@ -10,7 +10,20 @@ const totalLikes = (blogs) => {
   return blogs.length === 0 ? 0 : blogs.reduce(reducer, 0);
 };
 
+/* palauttaa blogin, jolla on eniten tykkäyksiä. Jos suosikkeja on monta, riittää että funktio palauttaa niistä jonkun. */
+/* https://stackoverflow.com/questions/4020796/finding-the-max-value-of-a-property-in-an-array-of-objects */
+const favoriteBlog = (blogs) => {
+  const max =
+    blogs.length === 0
+      ? 0
+      : blogs.reduce((prev, current) =>
+          prev && prev.likes > current.likes ? prev : current,
+        );
+  return max;
+};
+
 module.exports = {
   dummy,
   totalLikes,
+  favoriteBlog,
 };
