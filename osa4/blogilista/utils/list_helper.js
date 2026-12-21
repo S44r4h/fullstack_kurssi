@@ -1,3 +1,5 @@
+const _ = require("lodash");
+
 const dummy = (blogs) => {
   return 1;
 };
@@ -22,8 +24,18 @@ const favoriteBlog = (blogs) => {
   return max;
 };
 
+/* 4.6 */
+
+const mostBlogs = (blogs) => {
+  const filtered_all = _.countBy(blogs, "author"); // tästä tulee array
+  const [author, blogs_count] = _.maxBy(Object.entries(filtered_all));
+  const writermostblogs_obj = { author, blogs_count };
+  return writermostblogs_obj;
+};
+
 module.exports = {
   dummy,
   totalLikes,
   favoriteBlog,
+  mostBlogs,
 };
