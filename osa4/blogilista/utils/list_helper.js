@@ -37,15 +37,12 @@ const mostLikes = (blogs) => {
   const filtered_all = _.groupBy(blogs, "author"); // tästä tulee object
   let filter_likes = [];
   Object.entries(filtered_all).forEach(([author]) => {
-    //filter_likes[author] = _.sumBy(filtered_all[author], "likes");
     filter_likes.push({
       author: author,
       likes: _.sumBy(filtered_all[author], "likes"),
     });
-  }); /* tästä pitäisi saada array eikä obj? ja et author: kjdfk ja likes: 10 */
-  console.log(filter_likes);
+  }); 
   let mostLikes = _.maxBy(filter_likes, "likes");
-  console.log(`TASSA VAST: ${mostLikes.author} ja ${mostLikes.likes}`);
   return mostLikes;
 };
 
